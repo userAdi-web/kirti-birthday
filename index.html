@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Kirti!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:ital,wght@0,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffe4e9;
+            --pink-accent: #ff7096;
+            --gold: #d4af37;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Falling Background Decoration */
+        .decoration {
+            position: fixed;
+            top: -20px;
+            pointer-events: none;
+            z-index: 0;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* Envelope Styling */
+        .envelope-container {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: white;
+            border: 2px solid var(--pink-accent);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: all 0.5s ease;
+        }
+
+        .envelope-container.opened {
+            opacity: 0;
+            transform: scale(0.5);
+            pointer-events: none;
+        }
+
+        .ribbon-main { font-size: 50px; margin-bottom: 10px; }
+        .for-text { color: var(--pink-accent); letter-spacing: 4px; font-weight: bold; font-size: 14px; }
+
+        /* The Birthday Card */
+        .card {
+            position: absolute;
+            width: 320px;
+            background: white;
+            border-radius: 20px;
+            padding: 40px 25px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.1);
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.8) translateY(100px);
+            transition: all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 5;
+            box-sizing: border-box;
+        }
+
+        .card.active {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            z-index: 20;
+        }
+
+        /* Card Text Content */
+        .card h1 { 
+            font-family: 'Dancing Script', cursive; 
+            color: var(--pink-accent); 
+            margin: 0; 
+            font-size: 32px; 
+        }
+
+        .card .age { 
+            font-size: 80px; 
+            font-weight: 700; 
+            color: var(--gold); 
+            margin: 10px 0; 
+            line-height: 1;
+        }
+
+        .card .message {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .card .personal {
+            font-size: 15px;
+            color: var(--pink-accent);
+            font-weight: 500;
+            margin-bottom: 25px;
+        }
+
+        .wish-btn {
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 12px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 112, 150, 0.3);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="bg"></div>
+
+    <div class="envelope-container" id="env" onclick="openCard()">
+        <div class="ribbon-main">🎀</div>
+        <div class="for-text">FOR KIRTI</div>
+    </div>
+
+    <div class="card" id="bCard">
+        <h1>Happy Birthday</h1>
+        <div class="age">20</div>
+        
+        <p class="message">
+            To a girl who radiates kindness, beauty, and grace.<br>
+            May your 20s be as vibrant and lovely as a garden in full bloom. 
+            This is your time to shine! 🎀✨
+        </p>
+
+        <p class="personal">
+            I don't know how long we've been friends, but all I ever want is for you to be happy.💖✨
+        </p>
+
+        <button class="wish-btn" onclick="makeWish()">MAKE A WISH</button>
+    </div>
+
+    <script>
+        function openCard() {
+            document.getElementById('env').classList.add('opened');
+            document.getElementById('bCard').classList.add('active');
+        }
+
+        function makeWish() {
+            alert("Close your eyes, Kirti... May all the happiness you give the world return to you today! 💖✨");
+        }
+
+        // Falling items
+        const items = ['🌸', '🎀', '✨', '💖', '🍭'];
+        const bg = document.getElementById('bg');
+
+        function createDrop() {
+            const drop = document.createElement('div');
+            drop.className = 'decoration';
+            drop.innerText = items[Math.floor(Math.random() * items.length)];
+            drop.style.left = Math.random() * 100 + "vw";
+            drop.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            drop.style.fontSize = (Math.random() * 20 + 10) + "px";
+            bg.appendChild(drop);
+            setTimeout(() => drop.remove(), 5000);
+        }
+
+        setInterval(createDrop, 300);
+    </script>
+</body>
+</html>
